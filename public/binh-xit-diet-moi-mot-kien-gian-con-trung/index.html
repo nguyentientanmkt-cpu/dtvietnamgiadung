@@ -349,47 +349,54 @@
   #dt-sticky-cta.dt-sticky-cta,
   #w-9cav0v8d.dt-sticky-cta {
     width: 100% !important;
+    max-width: 100vw !important;
     position: fixed !important;
     top: auto !important; /* CRITICAL: Never stretch to top */
     bottom: 0 !important;
     left: 0 !important;
     right: 0 !important;
     z-index: 99999 !important;
-    background: #F51C0B !important;
+    background: #b51212 !important;
     background-image: none !important;
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.22) !important;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.28) !important;
     box-sizing: border-box !important;
-    padding: 10px 16px !important;
-    padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    padding: 8px 10px !important;
+    padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
     height: auto !important;
-    min-height: 68px !important;
-    max-height: 80px !important;
+    min-height: 58px !important;
+    max-height: none !important;
     display: block !important;
+    overflow: hidden !important;
   }
 
   .dt-sticky-inner {
-    max-width: 1140px !important;
+    max-width: 960px !important;
+    width: 100% !important;
     margin: 0 auto !important;
     display: flex !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 12px !important;
+    gap: clamp(6px, 2vw, 18px) !important;
     box-sizing: border-box !important;
   }
 
   .dt-sticky-text {
-    flex: 1 !important;
+    flex: 1 1 auto !important;
     min-width: 0 !important;
-    text-align: left !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
   }
 
   .dt-sticky-line1 {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    font-size: 15px !important;
-    font-weight: 800 !important;
+    font-size: clamp(11px, 3.1vw, 18px) !important;
+    font-weight: 900 !important;
     color: #ffffff !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
+    letter-spacing: 0 !important;
     line-height: 1.25 !important;
     margin: 0 !important;
     white-space: nowrap !important;
@@ -399,52 +406,68 @@
 
   .dt-sticky-line2 {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    font-size: 13px !important;
+    font-size: clamp(10.5px, 2.9vw, 16.5px) !important;
     font-weight: 700 !important;
-    color: #fef08a !important;
+    color: #ffffff !important;
     line-height: 1.25 !important;
-    margin: 3px 0 0 0 !important;
+    margin: 2px 0 0 0 !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
   }
 
-  /* Nút MUA NGAY */
+  /* Nút ĐẶT HÀNG NGAY - vàng, chữ đen, bo tròn, nhịp nhàng (override legacy #w-hs670ygn 120px width) */
+  @keyframes dt-sticky-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
+    50%      { transform: scale(1.04); box-shadow: 0 5px 16px rgba(0, 0, 0, 0.32); }
+  }
+  #dt-sticky-cta #w-hs670ygn.dt-sticky-btn,
   .dt-sticky-btn {
-    background: #FFD600 !important;
-    color: #b91c1c !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    background: #FFD426 !important;
+    color: #111111 !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    font-size: 16px !important;
-    font-weight: 800 !important;
+    font-size: clamp(11.5px, 3.1vw, 17px) !important;
+    font-weight: 900 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
+    letter-spacing: 0.2px !important;
     border: none !important;
-    border-radius: 8px !important;
-    padding: 10px 22px !important;
+    border-radius: 999px !important;
+    padding: clamp(9px, 2.4vw, 12px) clamp(11px, 3vw, 24px) !important;
+    line-height: 1.2 !important;
     cursor: pointer !important;
     white-space: nowrap !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
     outline: none !important;
     flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    animation: dt-sticky-pulse 1.8s ease-in-out infinite !important;
+    will-change: transform !important;
+  }
+
+  #dt-sticky-cta #w-hs670ygn.dt-sticky-btn:active,
+  .dt-sticky-btn:active {
+    transform: scale(0.96) !important;
     animation: none !important;
   }
 
-  .dt-sticky-btn:active {
-    transform: scale(0.96) !important;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
-  }
-
   @media screen and (min-width: 600px) {
-    .dt-sticky-line1 {
-      font-size: 16.5px !important;
+    #dt-sticky-cta.dt-sticky-cta,
+    #w-9cav0v8d.dt-sticky-cta {
+      padding: 10px 20px !important;
     }
-    .dt-sticky-line2 {
-      font-size: 14px !important;
-    }
-    .dt-sticky-btn {
-      font-size: 17px !important;
-      padding: 12px 28px !important;
+    .dt-sticky-inner {
+      gap: 20px !important;
     }
   }
 
@@ -659,7 +682,7 @@
   }
 }
 
-/* 3. Slider 4 ảnh */
+/* 3. Thư viện 5 ảnh sản phẩm (Hero Gallery) */
 .dt-hero-slider-wrap {
   width: 100%;
   box-sizing: border-box;
@@ -668,13 +691,13 @@
 .dt-slider-main-box {
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 480px;
+  max-width: 540px;
   margin: 0 auto;
   position: relative;
-  background: #ffffff;
-  border-radius: 16px;
+  background: #1a120b;
+  border-radius: 12px;
   border: 1.5px solid #e2e8f0;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   user-select: none;
 }
@@ -687,11 +710,11 @@
   height: 100%;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background: #1a120b;
 }
 
 .dt-slide-item.active {
@@ -703,7 +726,7 @@
 .dt-slide-item img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
@@ -712,12 +735,12 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 23, 42, 0.48);
   color: #ffffff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -725,35 +748,36 @@
   z-index: 10;
   transition: background 0.2s, transform 0.2s;
   padding: 0;
+  backdrop-filter: blur(2px);
 }
 
 .dt-slider-arrow:hover,
 .dt-slider-arrow:active {
-  background: #ea580c;
-  transform: translateY(-50%) scale(1.08);
+  background: rgba(234, 88, 12, 0.9);
+  transform: translateY(-50%) scale(1.06);
 }
 
 .dt-slider-arrow svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .dt-arrow-prev {
-  left: 10px;
+  left: 8px;
 }
 
 .dt-arrow-next {
-  right: 10px;
+  right: 8px;
 }
 
-/* Badge số slide (1/4) */
+/* Badge số slide (1/5) */
 .dt-slider-badge {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  bottom: 10px;
+  right: 10px;
   background: rgba(15, 23, 42, 0.72);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 9999px;
@@ -761,43 +785,71 @@
   backdrop-filter: blur(4px);
 }
 
-/* 4 Thumbnails ảnh */
+/* Hàng 5 Thumbnails ngang (vuốt trái/phải mượt trên Mobile, dàn đều 5 ô trên Desktop) */
 .dt-hero-thumbnails {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 12px;
-  max-width: 480px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 540px;
   margin-left: auto;
   margin-right: auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 3px 2px;
+  box-sizing: border-box;
+}
+
+.dt-hero-thumbnails::-webkit-scrollbar {
+  display: none;
 }
 
 .dt-thumb-card {
+  flex: 0 0 calc((100% - 28px) / 4.5);
+  scroll-snap-align: start;
   aspect-ratio: 1 / 1;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 2px solid #e2e8f0;
-  background: #ffffff;
+  background: #1a120b;
   overflow: hidden;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  opacity: 0.78;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s, opacity 0.2s;
   box-sizing: border-box;
+}
+
+@media screen and (min-width: 520px) {
+  .dt-hero-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    overflow-x: visible;
+    gap: 10px;
+  }
+  .dt-thumb-card {
+    flex: none;
+    width: 100%;
+  }
 }
 
 .dt-thumb-card img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
 .dt-thumb-card:hover {
   border-color: #fdba74;
+  opacity: 0.95;
 }
 
 .dt-thumb-card.active {
   border-color: #ea580c;
   box-shadow: 0 0 0 2.5px rgba(234, 88, 12, 0.35);
   transform: scale(1.03);
+  opacity: 1;
 }
 
 /* 4. Khối chi tiết sản phẩm */
@@ -1553,7 +1605,734 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
 
 
 
-  </head>
+  <style>
+
+/* ========================================================
+   DT VIETNAM - RESPONSIVE CLEAN SECTIONS STYLES
+   Tác hại của mối, Mùa mưa, 5-in-1 Sherwood, Cơ chế, 
+   4 Ưu điểm, Chứng nhận, Bình luận & Đánh giá
+   ======================================================== */
+
+.dt-container {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0 12px;
+}
+
+/* SECTION BASE RESET FOR REPLACED SECTIONS */
+#w-en47tl36, #w-e14ltx2i, #w-qbst9hod, #w-mgw7jzvz, 
+#w-wj7w2u0a, #w-r7pjtd36, #w-4qylyhh5, #w-ulmmysnh, #w-azoxu0fm {
+  height: auto !important;
+  min-height: auto !important;
+  position: relative !important;
+  width: 100% !important;
+  display: block !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+
+#w-en47tl36 .section-container, #w-e14ltx2i .section-container,
+#w-qbst9hod .section-container, #w-mgw7jzvz .section-container,
+#w-wj7w2u0a .section-container, #w-r7pjtd36 .section-container,
+#w-4qylyhh5 .section-container, #w-ulmmysnh .section-container,
+#w-azoxu0fm .section-container,
+#w-en47tl36 .section-wrapper, #w-e14ltx2i .section-wrapper,
+#w-qbst9hod .section-wrapper, #w-mgw7jzvz .section-wrapper,
+#w-wj7w2u0a .section-wrapper, #w-r7pjtd36 .section-wrapper,
+#w-4qylyhh5 .section-wrapper, #w-ulmmysnh .section-wrapper,
+#w-azoxu0fm .section-wrapper {
+  height: auto !important;
+  min-height: auto !important;
+  position: relative !important;
+  display: block !important;
+}
+
+/* 1. TÁC HẠI CỦA MỐI (#w-en47tl36) */
+#w-en47tl36,
+.dt-sec-damage {
+  background: #000000 !important;
+  background: #000000 !important;
+  padding: 26px 0 32px !important;
+  color: #ffffff;
+}
+
+.dt-damage-title {
+  color: #ffd700;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 10px;
+  letter-spacing: 0.3px;
+}
+
+.dt-damage-divider {
+  width: 88%;
+  max-width: 380px;
+  height: 2px;
+  background: #ffd700;
+  margin: 0 auto 16px;
+  border-radius: 1px;
+}
+
+.dt-damage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.dt-damage-card {
+  background: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.dt-damage-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-bottom: 1px solid #eee;
+}
+
+.dt-damage-card-text {
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  padding: 8px 6px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  box-sizing: border-box;
+}
+
+.dt-damage-bottom-title {
+  color: #ffd700;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* 2. MÙA MƯA CŨNG LÀ LÚC MỐI HOÀNH HÀNH (#w-e14ltx2i) */
+.dt-sec-season {
+  background: #ffffff !important;
+  padding: 20px 0 24px !important;
+}
+
+.dt-season-img-wrap {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+.dt-season-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dt-season-text {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #1f2937;
+  text-align: justify;
+  margin-bottom: 16px;
+}
+
+.dt-season-text strong {
+  font-weight: 700;
+  color: #111827;
+}
+
+.dt-season-hand {
+  text-align: center;
+  animation: dt-bounce 1.6s infinite ease-in-out;
+}
+
+@keyframes dt-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* 3. BÌNH XỊT DIỆT MỐI THÁI LAN (#w-qbst9hod) */
+.dt-sec-product {
+  background: #ffffff !important;
+  padding: 10px 0 24px !important;
+}
+
+.dt-product-header {
+  background: #f05023;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 21px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.dt-product-img-wrap {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.dt-product-img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.dt-product-sherwood {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fdfbf7;
+  border-left: 4px solid #f05023;
+  padding: 14px 14px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dt-sherwood-arrow {
+  color: #f05023;
+  font-size: 20px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.dt-sherwood-text {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #2b2b2b;
+  text-align: justify;
+}
+
+/* 4. MỘT CON BỊ LÂY NHIỄM DIỆT CẢ ĐÀN (#w-mgw7jzvz) */
+.dt-sec-infect {
+  background: #ffffff !important;
+  padding: 8px 0 20px !important;
+}
+
+.dt-infect-card {
+  background: radial-gradient(circle at center, #a8131d 0%, #7d0b13 100%);
+  border-radius: 10px;
+  padding: 24px 16px 20px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(168, 19, 29, 0.35);
+}
+
+.dt-infect-sub {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15px;
+  color: #ffcdd2;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dt-infect-title {
+  color: #ffe082;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0 0 16px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dt-infect-termite {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.dt-infect-img {
+  width: 170px;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+}
+
+.dt-infect-footer {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffcdd2;
+  text-transform: uppercase;
+}
+
+/* 5. CƠ CHẾ DỤ MỐI LÍNH & CHỐNG QUAY TRỞ LẠI (#w-wj7w2u0a) */
+.dt-sec-mechanism {
+  background: #ffffff !important;
+  padding: 8px 0 20px !important;
+}
+
+.dt-mech-card {
+  background: #006837;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 104, 55, 0.25);
+  margin-bottom: 16px;
+}
+
+.dt-mech-title-bar {
+  background: #ffffff;
+  color: #006837;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 10px 10px;
+  border-bottom: 3px solid #00502b;
+  line-height: 1.35;
+}
+
+.dt-mech-body {
+  padding: 14px 14px 10px;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 14.5px;
+  line-height: 1.55;
+  text-align: justify;
+}
+
+.dt-highlight-yellow {
+  color: #ffd700;
+  font-weight: 800;
+}
+
+.dt-highlight-orange {
+  color: #f05023;
+  font-weight: 800;
+}
+
+.dt-mech-img-wrap {
+  width: calc(100% + 28px);
+  margin: 14px -14px -10px;
+  overflow: hidden;
+}
+
+.dt-mech-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dt-mech-card-prevent .dt-mech-body {
+  padding-bottom: 16px;
+}
+
+/* 6 & 7. 4 ƯU ĐIỂM NỔI BẬT (#w-r7pjtd36 & #w-4qylyhh5) */
+.dt-sec-advantages-1 {
+  background: #ffffff !important;
+  padding: 10px 0 16px !important;
+}
+
+.dt-sec-advantages-2 {
+  background: #ffffff !important;
+  padding: 0 0 24px !important;
+}
+
+.dt-adv-header {
+  background: #ff4d00;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px rgba(255, 77, 0, 0.25);
+}
+
+.dt-adv-number {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 38px;
+  font-weight: 900;
+  color: #1d4ed8;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.dt-adv-header-text {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 17px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.dt-adv-list {
+  margin-bottom: 16px;
+}
+
+.dt-adv-item {
+  margin-bottom: 14px;
+}
+
+.dt-adv-item-title {
+  color: #006837;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15.5px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-dot {
+  font-size: 18px;
+  color: #006837;
+  line-height: 1;
+}
+
+.dt-adv-item-desc {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #333333;
+  margin: 0;
+  text-align: justify;
+}
+
+.dt-adv-img-wrap {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.dt-adv-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 8 & 9. KHÁCH HÀNG GIỚI THIỆU & ĐÁNH GIÁ (#w-ulmmysnh & #w-azoxu0fm) */
+.dt-sec-comments-1 {
+  background: #ffffff !important;
+  padding: 12px 0 0 !important;
+}
+
+.dt-sec-comments-2 {
+  background: #ffffff !important;
+  padding: 0 0 24px !important;
+}
+
+.dt-referral-banner {
+  background: #ffe8a4;
+  border: 2px solid #235aac;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #000000;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(35, 90, 172, 0.15);
+}
+
+.dt-text-red {
+  color: #d32f2f;
+  font-weight: 800;
+}
+
+.dt-comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  border-top: 2px solid #d7d9d8;
+  border-bottom: 2px solid #d7d9d8;
+  margin-bottom: 16px;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+}
+
+.dt-comments-count {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.dt-comments-sort {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.dt-comment-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dt-comment-avatar {
+  flex-shrink: 0;
+}
+
+.dt-comment-avatar img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+.dt-comment-content {
+  flex: 1;
+}
+
+.dt-comment-name {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #035596;
+  margin-bottom: 2px;
+}
+
+.dt-comment-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.dt-star {
+  color: #ffb800;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.dt-comment-body {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.dt-comment-photos {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dt-comment-photos img {
+  width: 100px;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.dt-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.dt-action-btn {
+  color: #035596;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dt-like-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #eef2ff;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #1e40af;
+  font-size: 12px;
+}
+
+.dt-like-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.dt-action-time {
+  color: #9ca3af;
+  margin-left: auto;
+}
+
+.dt-typing-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 20px;
+  width: fit-content;
+  margin-top: 8px;
+}
+
+.dt-typing-icon-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.dt-typing-gif {
+  width: 24px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.dt-typing-text {
+  font-family: 'Montserrat', sans-serif, -apple-system, Roboto;
+  font-size: 13px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* ========================================================
+   DESKTOP RESPONSIVE ADJUSTMENTS (> 768px)
+   ======================================================== */
+@media (min-width: 768px) {
+  .dt-container {
+    max-width: 680px;
+    padding: 0 16px;
+  }
+
+  .dt-sec-damage {
+    padding: 36px 0 42px !important;
+  }
+
+  .dt-damage-title {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .dt-damage-divider {
+    max-width: 480px;
+    margin-bottom: 22px;
+  }
+
+  .dt-damage-grid {
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .dt-damage-card-text {
+    font-size: 14.5px;
+    padding: 10px 8px;
+    min-height: 60px;
+  }
+
+  .dt-damage-bottom-title {
+    font-size: 23px;
+  }
+
+  .dt-season-text {
+    font-size: 17px;
+  }
+
+  .dt-product-header {
+    font-size: 25px;
+    padding: 14px 18px;
+  }
+
+  .dt-sherwood-text {
+    font-size: 16px;
+  }
+
+  .dt-infect-title {
+    font-size: 38px;
+  }
+
+  .dt-infect-img {
+    width: 210px;
+  }
+
+  .dt-mech-title-bar {
+    font-size: 17px;
+    padding: 12px 14px;
+  }
+
+  .dt-mech-body {
+    font-size: 16px;
+    padding: 18px 18px 12px;
+  }
+
+  .dt-adv-header-text {
+    font-size: 20px;
+  }
+
+  .dt-adv-number {
+    font-size: 44px;
+  }
+
+  .dt-adv-item-title {
+    font-size: 17.5px;
+  }
+
+  .dt-adv-item-desc {
+    font-size: 16px;
+  }
+
+  .dt-referral-banner {
+    font-size: 17px;
+    padding: 16px 20px;
+  }
+
+  .dt-comment-name {
+    font-size: 17px;
+  }
+
+  .dt-comment-body {
+    font-size: 16px;
+  }
+
+  .dt-comment-photos img {
+    width: 120px;
+    height: 150px;
+  }
+}
+
+</style>
+</head>
   <body ontouchstart>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVZKFL45"
@@ -1606,20 +2385,23 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     <!-- 2. KHỐI NỘI DUNG CHÍNH (MOBILE 1 CỘT, DESKTOP 2 CỘT) -->
     <div class="dt-hero-body-grid">
       
-      <!-- CỘT TRÁI (HOẶC PHÍA TRÊN TRÊN MOBILE): SLIDER 4 ẢNH -->
+      <!-- CỘT TRÁI (HOẶC PHÍA TRÊN TRÊN MOBILE): THƯ VIỆN 5 ẢNH SẢN PHẨM -->
       <div class="dt-hero-slider-wrap">
         <div class="dt-slider-main-box" id="dt-slider-box">
           <div class="dt-slide-item active" data-index="0">
-            <img src="assets/hero-slide-1.jpg" alt="Bình Xịt Diệt Mối Chaindrite Foam 600ml Thái Lan Chính Hãng" />
+            <img src="assets/hero-gallery-1.jpg" fetchpriority="high" decoding="async" alt="Mối hủy hoại gỗ - Bảo vệ ngôi nhà của bạn ngay - Chaindrite Kẻ Hủy Diệt" />
           </div>
           <div class="dt-slide-item" data-index="1">
-            <img src="assets/hero-slide-2.jpg" alt="Ưu Đãi Mua 2 Tặng 1 Bình Xịt Diệt Mối Chaindrite" />
+            <img src="assets/hero-gallery-2.jpg" decoding="async" alt="Mối đang phá hủy ngôi nhà của bạn - Bình xịt diệt mối Chaindrite" />
           </div>
           <div class="dt-slide-item" data-index="2">
-            <img src="assets/hero-slide-3.jpg" alt="Sản phẩm diệt mối đầu tiên và duy nhất tại Việt Nam" />
+            <img src="assets/hero-gallery-3.jpg" decoding="async" alt="Chai xịt diệt mối Thái Lan Chaindrite - 5 công dụng vượt trội" />
           </div>
           <div class="dt-slide-item" data-index="3">
-            <img src="assets/hero-slide-4.jpg" alt="Loại Bỏ Kiến - Mối - Gián Hiệu Quả Tận Gốc" />
+            <img src="assets/hero-gallery-4.jpg" decoding="async" alt="Xịt mối Chaindrite - Không độc, không mùi, không vết ố" />
+          </div>
+          <div class="dt-slide-item" data-index="4">
+            <img src="assets/hero-gallery-5.jpg" decoding="async" alt="Diệt mối cả đàn - An toàn tuyệt đối - Bình xịt mối Chaindrite" />
           </div>
 
           <!-- Nút Prev & Next -->
@@ -1634,23 +2416,26 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
             </svg>
           </button>
 
-          <!-- Slide counter badge (1/4) -->
-          <div class="dt-slider-badge" id="dt-slide-counter">1/4</div>
+          <!-- Slide counter badge (1/5) -->
+          <div class="dt-slider-badge" id="dt-slide-counter">1/5</div>
         </div>
 
-        <!-- 4 Thumbnails hình ảnh -->
-        <div class="dt-hero-thumbnails">
-          <div class="dt-thumb-card active" onclick="window.dtSelectHeroSlide(0)" data-thumb="0">
-            <img src="assets/hero-slide-1.jpg" alt="Thumb 1" />
+        <!-- 5 Thumbnails hình ảnh nằm ngang -->
+        <div class="dt-hero-thumbnails" role="tablist" aria-label="Chọn ảnh sản phẩm">
+          <div class="dt-thumb-card active" onclick="window.dtSelectHeroSlide(0)" data-thumb="0" role="tab" aria-selected="true">
+            <img src="assets/hero-gallery-1.jpg" decoding="async" alt="Ảnh sản phẩm 1" />
           </div>
-          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(1)" data-thumb="1">
-            <img src="assets/hero-slide-2.jpg" alt="Thumb 2" />
+          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(1)" data-thumb="1" role="tab" aria-selected="false">
+            <img src="assets/hero-gallery-2.jpg" decoding="async" alt="Ảnh sản phẩm 2" />
           </div>
-          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(2)" data-thumb="2">
-            <img src="assets/hero-slide-3.jpg" alt="Thumb 3" />
+          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(2)" data-thumb="2" role="tab" aria-selected="false">
+            <img src="assets/hero-gallery-3.jpg" decoding="async" alt="Ảnh sản phẩm 3" />
           </div>
-          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(3)" data-thumb="3">
-            <img src="assets/hero-slide-4.jpg" alt="Thumb 4" />
+          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(3)" data-thumb="3" role="tab" aria-selected="false">
+            <img src="assets/hero-gallery-4.jpg" decoding="async" alt="Ảnh sản phẩm 4" />
+          </div>
+          <div class="dt-thumb-card" onclick="window.dtSelectHeroSlide(4)" data-thumb="4" role="tab" aria-selected="false">
+            <img src="assets/hero-gallery-5.jpg" decoding="async" alt="Ảnh sản phẩm 5" />
           </div>
         </div>
       </div>
@@ -1799,8 +2584,299 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
 
   </div>
 </div>
-<div   id="w-en47tl36" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-j80a20md" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-e14ltx2i" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-5sni5ukj" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-qbst9hod" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-pd8rb8jk" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-mgw7jzvz" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-t7y88wy0" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-wj7w2u0a" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-r069ogoi" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-dlmq3erv" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-r7pjtd36" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-2rja2xug" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-4qylyhh5" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-nlaasfx4" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-ulmmysnh" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-al3od8wu" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-7fywnt83" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-5eawftxe" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Khách hàng đến với xịt mối <span style="font-weight: bold;">D&T</span> phần lớn đều <span style="font-weight: bold; color: rgb(255, 0, 0);">TỪ NGƯỜI ĐÃ SỬ DỤNG GIỚI THIỆU CHỨ KHÔNG PHẢI TỪ QUẢNG CÁO</span> hầu hết đều rất hài lòng và quay lại không tiếc lời khen</p></div></div></div></div><div   id="w-e6dq5fqm" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-k6g1829y" class="p-absolute" ><div class="line-css full-width"><div class="line-container"></div></div></div><div   id="w-u0ag727s" class="p-absolute" ><div class="line-css full-width"><div class="line-container"></div></div></div><div   id="w-ps3lsvsx" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">7249 Bình luận</p></div></div><div   id="w-jg3ud6hd" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Bình luận mới nhất</p></div></div></div></div><div   id="w-vyn39l59" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-wwi652r8" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-erg976hy" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Thảo Nguyên</p></div></div><div   id="w-nzr6eloa" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-9cep0cqk" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-cy53l8lq" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-p4df5ebw" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-1evkgn0j" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-9q869bu6" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div></div></div><div   id="w-aq14e3gt" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Sau vài ngày sử dụng xưởng gỗ nhà mình không còn mối cắn phá nữa, làm đã mệt rồi mà còn gặp con trời phá này. Ước gì biết được sản phẩm sớm hơn</p></div></div><div   id="w-uzug4fwy" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-trxfkdvt" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-s5aml01b" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-x8b4y9eg" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Thích - Phản hồi</p></div></div><div   id="w-pa1io4zr" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">2 phút trước</p></div></div><div   id="w-97d3nvsy" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-oxqrc801" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width"><span style="color: rgb(0, 0, 0);">2</span></p></div></div></div></div></div></div><div   id="w-87o3f2li" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-32hr94bi" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-ptf11el0" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Văn Sơn</p></div></div><div   id="w-jrywmjfk" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-h1gsf0wf" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-7yloumnw" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-xd2dc5qv" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-cysw9vzy" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-m3th32qv" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div></div></div><div   id="w-odd65cvi" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Mua 1 lần ở cửa hàng thấy có hiệu quả, đây là lần 2 tôi mua. Cảm ơn cửa hàng
-<br>uy tín<br></p></div></div><div   id="w-8cqtvdow" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-royd4000" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Thích - Phản hồi</p></div></div><div   id="w-0dn8hc2t" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">25 phút trước</p></div></div><div   id="w-jion8i2i" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-gm9kb8l9" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width"><span style="color: rgb(0, 0, 0);">2</span></p></div></div></div></div></div></div><div   id="w-f7oa3hfb" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-hblrfp9j" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-8ad1javo" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Lê Thị Hòa</p></div></div><div   id="w-3fcjvfeg" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-ck20h1qn" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-hzeey18v" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-kc2e1g94" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-nsgiqqvr" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-xzqwe9kz" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div></div></div><div   id="w-tebesdjy" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Rất ok đó mọi người ạ mình khuyên là nên dùng bởi vì mình dùng thấy mối bị tiêu diệt hẳn ra. Sản phẩm rất ok&nbsp;</p></div></div><div   id="w-lzwvvz33" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-ini7yahc" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Thích - Phản hồi</p></div></div><div   id="w-swqk9joz" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">57 phút trước</p></div></div><div   id="w-x4h2f02z" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-k5udlrxm" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width"><span style="color: rgb(0, 0, 0);">5</span></p></div></div></div></div></div></div><div   id="w-x6i5siim" class="com-image-block p-absolute" ><div class="full-width full-height"><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div><div   id="w-f8d3gcea" class="com-image-block p-absolute" ><div class="full-width full-height"><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div></div><div   id="w-azoxu0fm" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-q6quf1u5" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-sqza7ura" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-lpcomv5p" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Lê Thị Hồng</p></div></div><div   id="w-jmz0rutz" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-7qpp2vye" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-npqb5tn2" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-rc4s6xu3" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-49xqflbb" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-w6yaozju" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div></div></div><div   id="w-lfg48g8z" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Giao hàng nhanh, đóng gói cẩn thận, giá cả hợp lý! Mình dùng thấy ổn nên mua lần 2, mọi người nhờ mua hộ nữa</p></div></div><div   id="w-xbgpdtt3" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-kvgnjj8u" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Thích - Phản hồi</p></div></div><div   id="w-uxfuqthd" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">41 phút trước</p></div></div><div   id="w-g7k00h01" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-vqjmzkou" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width"><span style="color: rgb(0, 0, 0);">2</span></p></div></div></div></div></div></div><div   id="w-aovv3ox5" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-tmieaan4" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-jfqiamyi" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Minh Vũ</p></div></div><div   id="w-p0s2tnuh" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-x9jlpdtc" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-scej8ehe" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-zf5t7d7r" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-5v4xrryj" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div><div   id="w-o7gpwqly" class="com-rectangle p-absolute" ><div class="rectangle-css full-mask-size mask-position full-height full-width lazy"><div class="rectangle-gradient-border"></div></div></div></div></div><div   id="w-gerqr16h" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Bình xịt hiệu quả lắm diệt được lũ muỗi, gián và côn trùng , mùi lại nhẹ ko gây cảm giác khó chịu.. chủ shop nhiệt tình dễ thương đóng gói cẩn thận lắm&nbsp; 👍👍🥰🥰😘😘😘</p></div></div><div   id="w-c5umfksn" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-xafjpyhl" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Thích - Phản hồi</p></div></div><div   id="w-fw520hvg" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">41 phút trước</p></div></div><div   id="w-npctrkjn" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-ku0yxhj9" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width"><span style="color: rgb(0, 0, 0);">10</span></p></div></div></div></div></div></div><div   id="w-0b50w1jp" class="p-absolute group-auto-scroll sroll-size" ><div class="group-container"><div   id="w-yeem2egq" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div><div   id="w-baw1ugu2" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">Ai đó đang nhập bình luận</p></div></div></div></div></div></div></div><div   id="w-qohbt17l" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-6n7u3lco" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-7kxk5apr" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-k9586z8h" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">ƯU ĐÃI SẼ KẾT THÚC SAU</p></div></div><div   id="w-ysm8c6pd" class="com-countdown p-absolute" ><div class="countdown-wrapper full-width full-height" data-mode="none"><div class="countdown-item countdown-item-day" style=""><div>00</div><div class="text" style="">Ngày</div></div><div class="countdown-item countdown-item-hour" style=""><div>00</div><div class="text" style="">Giờ</div></div><div class="countdown-item countdown-item-minute"><div>00</div><div class="text" style="">Phút</div></div><div class="countdown-item countdown-item-second" style=""><div>00</div><div class="text" style="">Giây</div></div></div></div><div   id="w-5bei6ijz" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">MUA NGAY VÌ ƯU ĐÃI CÓ HẠN</p></div></div><div   id="w-2gfm7p5h" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">KIỂM TRA ĐÚNG SỐ ĐIỆN THOẠI TRƯỚC KHI ĐẶT HÀNG Ạ</p></div></div><div   id="w-o5h82ysn" class="p-absolute" ><form id="o5h82ysn" class="full-width full-height"><div   id="w-ngsfkrmo" class="p-absolute" ><div class="input-css full-width full-height"><input id="wi-ngsfkrmo"
+<!-- ========================================================
+     SECTION 2: TÁC HẠI CỦA MỐI
+     ======================================================== -->
+<div id="w-en47tl36" class="com-section dt-sec-damage" data-section>
+  <div class="dt-container">
+    <h2 class="dt-damage-title">MỐI CẮN PHÁ ĐỒ ĐẠC, NỘI THẤT GỖ GIÁ TRỊ LÀ NỖI LO CỦA NHIỀU NGƯỜI</h2>
+    <div class="dt-damage-divider"></div>
+    <div class="dt-damage-grid">
+      <div class="dt-damage-card">
+        <img class="dt-damage-card-img" src="assets/tac-hai-moi-1.jpg" alt="Mối cắn phá mọi đồ gỗ" loading="lazy">
+        <div class="dt-damage-card-text">Mối là loài phá hoại, chúng cắn phá mọi đồ gỗ giá trị trong nhà</div>
+      </div>
+      <div class="dt-damage-card">
+        <img class="dt-damage-card-img" src="assets/tac-hai-moi-2.jpg" alt="Cửa gỗ bị mối cắn phá" loading="lazy">
+        <div class="dt-damage-card-text">Cửa gỗ là một trong những vị trí ưa thích cắn phá của chúng</div>
+      </div>
+      <div class="dt-damage-card">
+        <img class="dt-damage-card-img" src="assets/tac-hai-moi-3.jpg" alt="Xuống cấp công trình gỗ" loading="lazy">
+        <div class="dt-damage-card-text">Gây xuống cấp các công trình gỗ, nhà ở, di tích lịch sử</div>
+      </div>
+      <div class="dt-damage-card">
+        <img class="dt-damage-card-img" src="assets/tac-hai-moi-4.jpg" alt="Mối làm tổ nơi các ổ điện" loading="lazy">
+        <div class="dt-damage-card-text">Mối làm tổ nơi các ổ điện, gây ra nhiều vụ cháy nổ</div>
+      </div>
+    </div>
+    <h3 class="dt-damage-bottom-title">MÙA MƯA CŨNG LÀ LÚC MỐI HOÀNH HÀNH!!!</h3>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 3: MÙA MƯA CŨNG LÀ LÚC MỐI HOÀNH HÀNH
+     ======================================================== -->
+<div id="w-e14ltx2i" class="com-section dt-sec-season" data-section>
+  <div class="dt-container">
+    <div class="dt-season-img-wrap">
+      <img src="assets/termites-wood-zoom.jpg" alt="Mối sinh sản cực kì nhanh" class="dt-season-img" loading="lazy">
+    </div>
+    <div class="dt-season-text">
+      <p><strong>Mối sinh sản cực kì nhanh</strong>, các biện pháp diệt mối truyền thống không thể diệt tận gốc. Ngoài ra, <strong>diệt mối tận gốc phải diệt được mối chúa</strong>, vì đây là con mối duy nhất trong bầy có khả năng sinh sản. Tuy vậy, với tập tính của đặc trưng mối chúa thường chỉ ở trong ổ sâu, nên các giải pháp diệt mối truyền thống không thể tiếp cận & tiêu diệt tận gốc.</p>
+    </div>
+    <div class="dt-season-hand">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#0d6efd">
+        <path d="M19 15l-1.41-1.41L13 18.17V2h-2v16.17l-4.59-4.59L5 15l7 7 7-7z"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 4: BÌNH XỊT DIỆT MỐI THÁI LAN (5 in 1 & SHERWOOD)
+     ======================================================== -->
+<div id="w-qbst9hod" class="com-section dt-sec-product" data-section>
+  <div class="dt-container">
+    <div class="dt-product-header">
+      BÌNH XỊT DIỆT MỐI THÁI LAN
+    </div>
+    <div class="dt-product-img-wrap">
+      <img src="assets/chaindrite-5-in-1.jpg" alt="Bình xịt diệt mối Chaindrite Thái Lan 5 in 1" class="dt-product-img" loading="lazy">
+    </div>
+    <div class="dt-product-sherwood">
+      <div class="dt-sherwood-arrow">➡</div>
+      <div class="dt-sherwood-text">
+        Được nghiên cứu và phát triển bởi tập đoàn Sherwood Thái Lan. Bình xịt diệt mối Thái Lan là sản phẩm diệt mối tận gốc. Mang đến khả năng diệt mối hiệu quả cao, lưu dẫn tốt, chỉ cần 1 con mối bị xịt dính, chúng sẽ lây lan cho mối chúa và những con tiếp xúc. Giúp diệt mối tận gốc, diệt cả bầy, cả tổ một cách đơn giản, dễ dàng hơn bao giờ hết.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 5: MỘT CON BỊ LÂY NHIỄM DIỆT CẢ ĐÀN
+     ======================================================== -->
+<div id="w-mgw7jzvz" class="com-section dt-sec-infect" data-section>
+  <div class="dt-container">
+    <div class="dt-infect-card">
+      <div class="dt-infect-sub">Một con bị lây nhiễm</div>
+      <h2 class="dt-infect-title">DIỆT CẢ ĐÀN</h2>
+      <div class="dt-infect-termite">
+        <img src="assets/termite-soldier.png" alt="Mối lính lây nhiễm" class="dt-infect-img" loading="lazy">
+      </div>
+      <div class="dt-infect-footer">MỐI LÀ LOÀI SINH VẬT GÂY HẠI KHI SỐNG GẦN CON NGƯỜI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 6: CƠ CHẾ DỤ MỐI LÍNH & CHỐNG QUAY TRỞ LẠI
+     ======================================================== -->
+<div id="w-wj7w2u0a" class="com-section dt-sec-mechanism" data-section>
+  <div class="dt-container">
+    <!-- Block 1: Dụ mối lính mang thuốc về cho cả đàn -->
+    <div class="dt-mech-card">
+      <div class="dt-mech-title-bar">
+        DIỆT MỐI BẰNG CÁCH DỤ MỐI LÍNH MANG THUỐC VỀ CHO CẢ ĐÀN
+      </div>
+      <div class="dt-mech-body">
+        <p>Diệt mối tận gốc cần tiêu diệt mối chúa vì chúng là con duy nhất trong bầy có khả năng sinh sản. Tuy nhiên chúng thường ẩn nấp trong hang cả ngày vì vậy, biện pháp diệt mối tốt nhất là dùng các <strong class="dt-highlight-yellow">chế phẩm có tính lưu dẫn cao</strong> xịt vào các con mối lính & mối thợ cho chúng nhiễm thuốc rồi chúng sẽ lây lan cho mối chúa và những con mối khác từ đó tiêu diệt cả bầy.</p>
+        <div class="dt-mech-img-wrap">
+          <img src="assets/termite-queen-nest.jpg" alt="Mối chúa trong hang" class="dt-mech-img" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 2: Chống mối quay trở lại -->
+    <div class="dt-mech-card dt-mech-card-prevent">
+      <div class="dt-mech-title-bar">
+        CHỐNG MỐI QUAY TRỞ LẠI
+      </div>
+      <div class="dt-mech-body">
+        <p>Hợp chất Alpha Cypermethrin 10% là 1 trong 2 thành phần chủ yếu của chai xịt diệt mối Thái Lan. Khi tồn lưu trên bề mặt hoạt chất Alpha Cypermethrin có tác dụng <strong class="dt-highlight-yellow">xua đuổi mối</strong>, khiến chúng không thể chọn nơi đó làm nơi trú ẩn. Ngoài ra, hoạt chất này có thể <strong class="dt-highlight-yellow">diệt được cả trứng và cả ấu trùng</strong> giúp xóa sạch ổ mối. Ngăn mối quay lại, hiệu quả lên đến 12 tuần</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 7: 4 ƯU ĐIỂM (1 & 2) + BEST SELLER
+     ======================================================== -->
+<div id="w-r7pjtd36" class="com-section dt-sec-advantages-1" data-section>
+  <div class="dt-container">
+    <div class="dt-adv-header">
+      <span class="dt-adv-number">4</span>
+      <span class="dt-adv-header-text">ƯU ĐIỂM NỔI BẬT CỦA BÌNH XỊT MỐI THÁI LAN</span>
+    </div>
+
+    <div class="dt-adv-list">
+      <div class="dt-adv-item">
+        <h4 class="dt-adv-item-title"><span class="dt-dot">●</span> DIỆT MỐI TẬN GỐC.</h4>
+        <p class="dt-adv-item-desc">Bình xịt mối Thái được phát triển dựa vào khả năng lây thuốc chéo, giúp chủ động tiếp cận và tiêu diệt mối hiệu quả, diệt cả trứng, ấu trùng triệt để, dễ dàng xóa sạch ổ mối.</p>
+      </div>
+      <div class="dt-adv-item">
+        <h4 class="dt-adv-item-title"><span class="dt-dot">●</span> CHỐNG MỐI QUAY TRỞ LẠI.</h4>
+        <p class="dt-adv-item-desc">Bằng cách biến đổi môi trường sống của mối bằng các hoạt chất ức chế sinh trưởng. Giúp ngăn mối quay lại phá hoại, bảo vệ đồ đạc, nội thất trong nhà. <strong class="dt-highlight-orange">Hiệu quả bảo vệ đến 12 tuần.</strong></p>
+      </div>
+    </div>
+
+    <div class="dt-adv-img-wrap">
+      <img src="assets/chaindrite-best-seller.jpg" alt="Diệt mối Chaindrite bán chạy số 1 Thái Lan" class="dt-adv-img" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 8: 4 ƯU ĐIỂM (3 & 4) + CHỨNG NHẬN
+     ======================================================== -->
+<div id="w-4qylyhh5" class="com-section dt-sec-advantages-2" data-section>
+  <div class="dt-container">
+    <div class="dt-adv-list">
+      <div class="dt-adv-item">
+        <h4 class="dt-adv-item-title"><span class="dt-dot">●</span> AN TOÀN CHO NGƯỜI VÀ VẬT NUÔI.</h4>
+        <p class="dt-adv-item-desc">Các thành phần trong bình xịt mối Thái với nồng độ vừa phải, đảm bảo không gây hại cho người và vật nuôi, chỉ ảnh hưởng tới các loại động vật máu lạnh, như côn trùng, mối.</p>
+      </div>
+      <div class="dt-adv-item">
+        <h4 class="dt-adv-item-title"><span class="dt-dot">●</span> ĐƯỢC TIN DÙNG BỞI HÀNG TRIỆU NGƯỜI TIÊU DÙNG THÁI LAN.</h4>
+        <p class="dt-adv-item-desc">Được phát triển bởi tập đoàn Sherwood, bình xịt diệt mối chaindrite là dòng sản phẩm diệt mối bán chạy số 1 Thái Lan, nhận được nhiều giải thưởng, chứng nhận danh giá, đặc biệt là <strong class="dt-highlight-orange">giải thưởng FDA 2020</strong> của Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ</p>
+      </div>
+    </div>
+
+    <div class="dt-adv-img-wrap">
+      <img src="assets/chaindrite-trusted-brand.jpg" alt="Chứng nhận Trusted Brand Chaindrite Thái Lan" class="dt-adv-img" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 9: KHÁCH HÀNG GIỚI THIỆU + BÌNH LUẬN (1 - 3)
+     ======================================================== -->
+<div id="w-ulmmysnh" class="com-section dt-sec-comments-1" data-section>
+  <div class="dt-container">
+    <div class="dt-referral-banner">
+      Khách hàng đến với xịt mối <strong>D&T</strong> phần lớn đều <span class="dt-text-red">TỪ NGƯỜI ĐÃ SỬ DỤNG GIỚI THIỆU CHỨ KHÔNG PHẢI TỪ QUẢNG CÁO</span> hầu hết đều rất hài lòng và quay lại không tiếc lời khen
+    </div>
+
+    <div class="dt-comments-header">
+      <span class="dt-comments-count">7249 Bình luận</span>
+      <span class="dt-comments-sort">Bình luận mới nhất</span>
+    </div>
+
+    <!-- Review 1: Thảo Nguyên -->
+    <div class="dt-comment-item">
+      <div class="dt-comment-avatar">
+        <img src="assets/asset_21.jpeg" alt="Thảo Nguyên" loading="lazy">
+      </div>
+      <div class="dt-comment-content">
+        <div class="dt-comment-name">Thảo Nguyên</div>
+        <div class="dt-comment-stars"><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span></div>
+        <div class="dt-comment-body">Sau vài ngày sử dụng xưởng gỗ nhà mình không còn mối cắn phá nữa, làm đã mệt rồi mà còn gặp con trời phá này. Ước gì biết được sản phẩm sớm hơn</div>
+        <div class="dt-comment-photos">
+          <img src="assets/asset_22.png" alt="Ảnh phản hồi" loading="lazy">
+          <img src="assets/asset_23.jpg" alt="Ảnh phản hồi" loading="lazy">
+        </div>
+        <div class="dt-comment-actions">
+          <span class="dt-action-btn">Thích</span>
+          <span class="dt-action-sep">·</span>
+          <span class="dt-action-btn">Phản hồi</span>
+          <span class="dt-like-badge"><img src="assets/fb-like.png" alt="like" class="dt-like-icon"> 2</span>
+          <span class="dt-action-time">2 phút trước</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 2: Văn Sơn -->
+    <div class="dt-comment-item">
+      <div class="dt-comment-avatar">
+        <img src="assets/asset_25.jpg" alt="Văn Sơn" loading="lazy">
+      </div>
+      <div class="dt-comment-content">
+        <div class="dt-comment-name">Văn Sơn</div>
+        <div class="dt-comment-stars"><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span></div>
+        <div class="dt-comment-body">Mua 1 lần ở cửa hàng thấy có hiệu quả, đây là lần 2 tôi mua. Cảm ơn cửa hàng uy tín</div>
+        <div class="dt-comment-actions">
+          <span class="dt-action-btn">Thích</span>
+          <span class="dt-action-sep">·</span>
+          <span class="dt-action-btn">Phản hồi</span>
+          <span class="dt-like-badge"><img src="assets/fb-like.png" alt="like" class="dt-like-icon"> 2</span>
+          <span class="dt-action-time">25 phút trước</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 3: Lê Thị Hòa -->
+    <div class="dt-comment-item">
+      <div class="dt-comment-avatar">
+        <img src="assets/asset_26.jpg" alt="Lê Thị Hòa" loading="lazy">
+      </div>
+      <div class="dt-comment-content">
+        <div class="dt-comment-name">Lê Thị Hòa</div>
+        <div class="dt-comment-stars"><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span></div>
+        <div class="dt-comment-body">Rất ok đó mọi người ạ mình khuyên là nên dùng bởi vì mình dùng thấy mối bị tiêu diệt hẳn ra. Sản phẩm rất ok&nbsp;</div>
+        <div class="dt-comment-actions">
+          <span class="dt-action-btn">Thích</span>
+          <span class="dt-action-sep">·</span>
+          <span class="dt-action-btn">Phản hồi</span>
+          <span class="dt-like-badge"><img src="assets/fb-like.png" alt="like" class="dt-like-icon"> 5</span>
+          <span class="dt-action-time">57 phút trước</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     SECTION 10: BÌNH LUẬN (4 - 5) + TYPING INDICATOR
+     ======================================================== -->
+<div id="w-azoxu0fm" class="com-section dt-sec-comments-2" data-section>
+  <div class="dt-container">
+    <!-- Review 4: Lê Thị Hồng -->
+    <div class="dt-comment-item">
+      <div class="dt-comment-avatar">
+        <img src="assets/asset_28.jpg" alt="Lê Thị Hồng" loading="lazy">
+      </div>
+      <div class="dt-comment-content">
+        <div class="dt-comment-name">Lê Thị Hồng</div>
+        <div class="dt-comment-stars"><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span></div>
+        <div class="dt-comment-body">Giao hàng nhanh, đóng gói cẩn thận, giá cả hợp lý! Mình dùng thấy ổn nên mua lần 2, mọi người nhờ mua hộ nữa</div>
+        <div class="dt-comment-actions">
+          <span class="dt-action-btn">Thích</span>
+          <span class="dt-action-sep">·</span>
+          <span class="dt-action-btn">Phản hồi</span>
+          <span class="dt-like-badge"><img src="assets/fb-like.png" alt="like" class="dt-like-icon"> 2</span>
+          <span class="dt-action-time">41 phút trước</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 5: Minh Vũ -->
+    <div class="dt-comment-item">
+      <div class="dt-comment-avatar">
+        <img src="assets/asset_29.webp" alt="Minh Vũ" loading="lazy">
+      </div>
+      <div class="dt-comment-content">
+        <div class="dt-comment-name">Minh Vũ</div>
+        <div class="dt-comment-stars"><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span><span class="dt-star">★</span></div>
+        <div class="dt-comment-body">Bình xịt hiệu quả lắm diệt được lũ muỗi, gián và côn trùng , mùi lại nhẹ ko gây cảm giác khó chịu.. chủ shop nhiệt tình dễ thương đóng gói cẩn thận lắm&nbsp; 👍👍🥰🥰😘😘😘</div>
+        <div class="dt-comment-actions">
+          <span class="dt-action-btn">Thích</span>
+          <span class="dt-action-sep">·</span>
+          <span class="dt-action-btn">Phản hồi</span>
+          <span class="dt-like-badge"><img src="assets/fb-like.png" alt="like" class="dt-like-icon"> 10</span>
+          <span class="dt-action-time">41 phút trước</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="dt-typing-item">
+      <div class="dt-typing-icon-wrap">
+        <img src="assets/asset_30.gif" alt="typing" class="dt-typing-gif" loading="lazy">
+      </div>
+      <div class="dt-typing-text">Ai đó đang nhập bình luận...</div>
+    </div>
+  </div>
+</div>
+<div   id="w-qohbt17l" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-6n7u3lco" class="com-image-block p-absolute" ><div class="image-block-css p-relative full-width full-height full-mask-size mask-position"><div class="image-background p-absolute lazy" role="img" aria-label=""></div><div class="image-gradient-border"></div></div></div></div></div></div><div   id="w-7kxk5apr" class="com-section"data-section ><div class="section-wrapper full-width full-height p-relative"><div class="section-background p-absolute full-width full-height lazy"></div><div class="section-container full-height p-relative"><div   id="w-k9586z8h" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">ƯU ĐÃI SẼ KẾT THÚC SAU</p></div></div><div   id="w-ysm8c6pd" class="com-countdown p-absolute" ><div class="countdown-wrapper full-width full-height" data-mode="none"><div class="countdown-item countdown-item-day" style=""><div>00</div><div class="text" style="">Ngày</div></div><div class="countdown-item countdown-item-hour" style=""><div>00</div><div class="text" style="">Giờ</div></div><div class="countdown-item countdown-item-minute"><div>00</div><div class="text" style="">Phút</div></div><div class="countdown-item countdown-item-second" style=""><div>00</div><div class="text" style="">Giây</div></div></div></div><div   id="w-5bei6ijz" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">MUA NGAY VÌ ƯU ĐÃI CÓ HẠN</p></div></div><div   id="w-2gfm7p5h" class="com-text-block p-absolute" ><div class="text-block"><p class="text-block-css full-width">KIỂM TRA ĐÚNG SỐ ĐIỆN THOẠI TRƯỚC KHI ĐẶT HÀNG Ạ</p></div></div><div   id="w-o5h82ysn" class="p-absolute" ><form id="o5h82ysn" class="full-width full-height"><div   id="w-ngsfkrmo" class="p-absolute" ><div class="input-css full-width full-height"><input id="wi-ngsfkrmo"
     
      
     type="text"
@@ -2038,11 +3114,11 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
 <div id="dt-sticky-cta" class="dt-sticky-cta" role="region" aria-label="Thanh mua hàng cố định">
   <div class="dt-sticky-inner">
     <div class="dt-sticky-text">
-      <div class="dt-sticky-line1">FREESHIP TOÀN QUỐC</div>
-      <div class="dt-sticky-line2">Không hiệu quả – Hoàn tiền*</div>
+      <div class="dt-sticky-line1">CAM KẾT 100% NHƯ QUẢNG CÁO</div>
+      <div class="dt-sticky-line2">Đền gấp 10 lần nếu không đúng</div>
     </div>
-    <button type="button" id="w-hs670ygn" class="dt-sticky-btn" onclick="dtScrollToOrderForm()" aria-label="Mua ngay">
-      MUA NGAY
+    <button type="button" id="w-hs670ygn" class="dt-sticky-btn" aria-label="Đặt hàng ngay">
+      ĐẶT HÀNG NGAY
     </button>
   </div>
 </div>
@@ -2188,33 +3264,69 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     </script>
   <!-- DT VIET NAM CUSTOM STYLES FOR LANDING PAGE -->
 <style id="dt-custom-enhancements">
-  /* --- GIAO DIỆN FORM ĐẶT HÀNG TRÊN MOBILE (< 768px) --- */
-  @media screen and (max-width: 767px) {
+  /* --- GIAO DIỆN FORM ĐẶT HÀNG GỌN GÀNG TRÊN MOBILE & TABLET (< 1200px) --- */
+  @media screen and (max-width: 1199px) {
     #w-7kxk5apr {
+      width: 100% !important;
+      max-width: 100% !important;
       height: auto !important;
-      min-height: 840px !important;
-      padding-bottom: 40px !important;
+      min-height: 0 !important;
+      padding-bottom: 24px !important;
       position: relative !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
     }
-    #w-7kxk5apr .section-wrapper,
-    #w-7kxk5apr .section-container {
+    #w-7kxk5apr .section-wrapper {
+      width: 100% !important;
+      max-width: 100% !important;
       height: auto !important;
-      min-height: 840px !important;
+      min-height: 0 !important;
       position: relative !important;
+      overflow: visible !important;
+    }
+    #w-7kxk5apr .section-container {
+      width: 100% !important;
+      max-width: 540px !important;
+      margin: 0 auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      padding-top: 164px !important;
+      box-sizing: border-box !important;
+      position: relative !important;
+      overflow: visible !important;
+    }
+    #w-k9586z8h,
+    #w-ysm8c6pd,
+    #w-5bei6ijz,
+    #w-2gfm7p5h {
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      max-width: calc(100% - 16px) !important;
+    }
+    #w-ysm8c6pd {
+      top: 34px !important;
+      height: 68px !important;
+    }
+    #w-5bei6ijz {
+      top: 106px !important;
+    }
+    #w-2gfm7p5h {
+      top: 136px !important;
     }
     #w-o5h82ysn {
       position: relative !important;
-      top: 185px !important;
+      top: 0 !important;
+      margin-top: 0 !important;
       left: 0 !important;
       width: 100% !important;
       height: auto !important;
-      padding: 0 14px 24px 14px !important;
+      padding: 0 12px 10px 12px !important;
       box-sizing: border-box !important;
     }
     #o5h82ysn {
       display: flex !important;
       flex-direction: column !important;
-      gap: 12px !important;
+      gap: 8px !important;
       width: 100% !important;
       height: auto !important;
       box-sizing: border-box !important;
@@ -2240,7 +3352,7 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       border: 1.5px solid #d1d5db !important;
       border-radius: 8px !important;
       background: #ffffff !important;
-      height: 48px !important;
+      height: 43px !important;
       box-sizing: border-box !important;
       transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
@@ -2250,7 +3362,7 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       font-size: 16px !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
       color: #1f2937 !important;
-      padding: 0 14px !important;
+      padding: 0 12px !important;
       height: 100% !important;
       background: transparent !important;
     }
@@ -2272,7 +3384,7 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       border: 1.5px solid #d1d5db !important;
       border-radius: 8px !important;
       background: #ffffff !important;
-      height: 60px !important;
+      height: 54px !important;
       box-sizing: border-box !important;
     }
     #w-rk9usk9w:focus-within .textarea-css {
@@ -2280,66 +3392,76 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
     }
     #w-rk9usk9w textarea {
-      font-size: 15px !important;
+      font-size: 14.5px !important;
+      line-height: 1.35 !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
       color: #1f2937 !important;
-      padding: 10px 14px !important;
+      padding: 7px 12px !important;
       height: 100% !important;
       background: transparent !important;
       box-sizing: border-box !important;
     }
 
-    /* Nút Đặt Hàng to, rõ ràng, dễ bấm */
+    /* Nút Đặt Hàng hiển thị trọn vẹn, không bị che khuất, có hiệu ứng nhịp nhẹ */
     #w-jbr44nsy {
       width: 100% !important;
-      height: 54px !important;
+      height: 52px !important;
       margin-top: 4px !important;
+      margin-bottom: 6px !important;
+      z-index: 10 !important;
     }
     #w-jbr44nsy .button-css {
       background: #d32f2f !important;
-      border-radius: 8px !important;
+      border-radius: 10px !important;
       border: none !important;
-      box-shadow: 0 4px 14px rgba(211, 47, 47, 0.35) !important;
-      height: 54px !important;
+      height: 52px !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       cursor: pointer !important;
-      transition: transform 0.15s ease, background 0.15s ease !important;
+      animation: dt-order-pulse 1.8s ease-in-out infinite !important;
+      will-change: transform !important;
     }
     #w-jbr44nsy .button-css:active {
-      transform: scale(0.98) !important;
+      transform: scale(0.97) !important;
+      animation: none !important;
       background: #b71c1c !important;
     }
     #w-jbr44nsy .button-text {
       font-size: 21px !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.5px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.8px !important;
       color: #ffffff !important;
-      line-height: 54px !important;
+      line-height: 52px !important;
     }
   }
 
-  /* --- CHỌN GÓI SẢN PHẨM & BẢNG TỔNG TIỀN (CHUNG) --- */
+  /* Hiệu ứng nhịp nhẹ cho nút MUA NGAY ở phần đầu trang */
+  #w-50ohbra4 .button-css {
+    animation: dt-order-pulse 1.8s ease-in-out infinite !important;
+    will-change: transform !important;
+  }
+
+  /* --- CHỌN GÓI SẢN PHẨM & BẢNG TỔNG TIỀN (CHUNG - GỌN GÀNG) --- */
   .dt-packages-group {
     display: flex !important;
     flex-direction: column !important;
-    gap: 10px !important;
+    gap: 7px !important;
     width: 100% !important;
-    margin: 2px 0 !important;
+    margin: 1px 0 !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
   }
   .dt-package-card {
     position: relative !important;
     border: 1.5px solid #e2e8f0 !important;
     border-radius: 8px !important;
-    padding: 12px 14px !important;
+    padding: 9px 11px !important;
     background: #ffffff !important;
     cursor: pointer !important;
     transition: all 0.2s ease !important;
     display: flex !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 10px !important;
     text-align: left !important;
     box-sizing: border-box !important;
   }
@@ -2352,8 +3474,8 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     box-shadow: 0 2px 8px rgba(211, 47, 47, 0.12) !important;
   }
   .dt-radio-input {
-    width: 22px !important;
-    height: 22px !important;
+    width: 20px !important;
+    height: 20px !important;
     accent-color: #d32f2f !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
@@ -2364,22 +3486,22 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     min-width: 0 !important;
   }
   .dt-pkg-title {
-    font-size: 15.5px !important;
+    font-size: 14.5px !important;
     font-weight: 700 !important;
     color: #1f2937 !important;
-    margin-bottom: 3px !important;
+    margin-bottom: 2px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     flex-wrap: wrap !important;
-    gap: 6px !important;
+    gap: 5px !important;
   }
   .dt-pkg-badge-hot {
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     font-weight: 750 !important;
     background: #d32f2f !important;
     color: #ffffff !important;
-    padding: 2px 7px !important;
+    padding: 2px 6px !important;
     border-radius: 4px !important;
     letter-spacing: 0.2px !important;
     display: inline-block !important;
@@ -2387,22 +3509,22 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
   .dt-pkg-price-row {
     display: flex !important;
     align-items: baseline !important;
-    gap: 8px !important;
+    gap: 7px !important;
     flex-wrap: wrap !important;
-    margin-top: 2px !important;
+    margin-top: 1px !important;
   }
   .dt-pkg-price {
-    font-size: 23px !important;
+    font-size: 20px !important;
     font-weight: 800 !important;
     color: #d32f2f !important;
   }
   .dt-pkg-subprice {
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     color: #d97706 !important;
     font-weight: 700 !important;
   }
   .dt-pkg-free-tag {
-    font-size: 13px !important;
+    font-size: 12.5px !important;
     color: #16a34a !important;
     font-weight: 600 !important;
   }
@@ -2412,40 +3534,40 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     background: #f8fafc !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 8px !important;
-    padding: 10px 14px !important;
+    padding: 8px 12px !important;
     box-sizing: border-box !important;
   }
   .dt-summary-row {
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     color: #475569 !important;
-    margin-bottom: 4px !important;
+    margin-bottom: 3px !important;
   }
   .dt-summary-total {
     border-top: 1px solid #e2e8f0 !important;
-    padding-top: 8px !important;
-    margin-top: 6px !important;
+    padding-top: 6px !important;
+    margin-top: 4px !important;
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
   }
   .dt-summary-total span:first-child {
-    font-size: 14.5px !important;
+    font-size: 14px !important;
     font-weight: 750 !important;
     color: #1f2937 !important;
   }
   #dt-sum-total-amount {
-    font-size: 24px !important;
+    font-size: 21px !important;
     font-weight: 800 !important;
     color: #d32f2f !important;
   }
   .dt-summary-guide {
     text-align: center !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     color: #64748b !important;
-    margin-top: 5px !important;
+    margin-top: 4px !important;
   }
 
   /* Tự động ẩn thanh Sticky CTA khi đang ở khu vực form */
@@ -2856,72 +3978,18 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       box-shadow: 0 4px 15px rgba(211, 47, 47, 0.45) !important;
     }
 
-    /* 3. Section 2 đến 8: Các khối hình ảnh thực tế căn giữa 900px cân đối */
-    #w-en47tl36 { height: 1600px !important; width: 100% !important; background: #fff !important; }
-    #w-en47tl36 .section-container, #w-en47tl36 .section-wrapper { height: 1600px !important; }
-    #w-j80a20md { left: 150px !important; width: 900px !important; height: 1580px !important; }
-    #w-j80a20md .image-background { width: 900px !important; height: 1580px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    #w-e14ltx2i { height: 1220px !important; width: 100% !important; background: #fff !important; }
-    #w-e14ltx2i .section-container, #w-e14ltx2i .section-wrapper { height: 1220px !important; }
-    #w-5sni5ukj { left: 150px !important; width: 900px !important; height: 1200px !important; }
-    #w-5sni5ukj .image-background { width: 900px !important; height: 1200px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    #w-qbst9hod { height: 1390px !important; width: 100% !important; background: #fff !important; }
-    #w-qbst9hod .section-container, #w-qbst9hod .section-wrapper { height: 1390px !important; }
-    #w-pd8rb8jk { left: 150px !important; width: 900px !important; height: 1370px !important; }
-    #w-pd8rb8jk .image-background { width: 900px !important; height: 1370px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    #w-mgw7jzvz { height: 750px !important; width: 100% !important; background: #fff !important; }
-    #w-mgw7jzvz .section-container, #w-mgw7jzvz .section-wrapper { height: 750px !important; }
-    #w-t7y88wy0 { left: 240px !important; width: 720px !important; height: 720px !important; }
-    #w-t7y88wy0 .image-background { width: 720px !important; height: 720px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    /* Section 6 (2 ảnh đặt song song thành 2 CỘT rộng rãi) */
-    #w-wj7w2u0a { height: 820px !important; width: 100% !important; background: #fff !important; }
-    #w-wj7w2u0a .section-container, #w-wj7w2u0a .section-wrapper { height: 820px !important; }
-    #w-r069ogoi { top: 20px !important; left: 30px !important; width: 560px !important; height: 765px !important; }
-    #w-r069ogoi .image-background { width: 560px !important; height: 765px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    #w-dlmq3erv { top: 180px !important; left: 610px !important; width: 560px !important; height: 422px !important; }
-    #w-dlmq3erv .image-background { width: 560px !important; height: 422px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    #w-r7pjtd36 { height: 1700px !important; width: 100% !important; background: #fff !important; }
-    #w-r7pjtd36 .section-container, #w-r7pjtd36 .section-wrapper { height: 1700px !important; }
-    #w-2rja2xug { left: 150px !important; width: 900px !important; height: 1680px !important; }
-    #w-2rja2xug .image-background { width: 900px !important; height: 1680px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    #w-4qylyhh5 { height: 1380px !important; width: 100% !important; background: #fff !important; }
-    #w-4qylyhh5 .section-container, #w-4qylyhh5 .section-wrapper { height: 1380px !important; }
-    #w-nlaasfx4 { left: 150px !important; width: 900px !important; height: 1360px !important; }
-    #w-nlaasfx4 .image-background { width: 900px !important; height: 1360px !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    /* 4. Đánh giá khách hàng (Section 9 & 10 dạng Lưới 2 cột) */
-    #w-ulmmysnh { height: 880px !important; width: 100% !important; background: #fff !important; }
-    #w-ulmmysnh .section-container, #w-ulmmysnh .section-wrapper { height: 880px !important; }
-    #w-al3od8wu { top: 30px !important; left: 100px !important; width: 1000px !important; height: 80px !important; }
-    #w-7fywnt83 { width: 1000px !important; height: 80px !important; border-radius: 10px !important; }
-    #w-5eawftxe { top: 16px !important; left: 20px !important; width: 960px !important; }
-    #w-5eawftxe .text-block-css { font-size: 16px !important; text-align: center !important; }
-
-    #w-e6dq5fqm { top: 135px !important; left: 100px !important; width: 1000px !important; height: 40px !important; }
-    #w-k6g1829y { width: 1000px !important; }
-    #w-u0ag727s { width: 1000px !important; }
-    #w-ps3lsvsx { font-size: 16px !important; }
-    #w-jg3ud6hd { left: 830px !important; font-size: 16px !important; }
-
-    /* Comment 1 & Comment 2 chia 2 CỘT */
-    #w-vyn39l59 { top: 190px !important; left: 60px !important; width: 520px !important; height: 280px !important; background: #f8fafc; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    #w-87o3f2li { top: 190px !important; left: 620px !important; width: 520px !important; height: 280px !important; background: #f8fafc; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    #w-f7oa3hfb { top: 490px !important; left: 60px !important; width: 520px !important; height: 320px !important; background: #f8fafc; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    #w-x6i5siim { display: none !important; }
-    #w-f8d3gcea { display: none !important; }
-
-    #w-azoxu0fm { height: 380px !important; width: 100% !important; background: #fff !important; }
-    #w-azoxu0fm .section-container, #w-azoxu0fm .section-wrapper { height: 380px !important; }
-    #w-q6quf1u5 { top: 20px !important; left: 60px !important; width: 520px !important; height: 180px !important; background: #f8fafc; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    #w-aovv3ox5 { top: 20px !important; left: 620px !important; width: 520px !important; height: 180px !important; background: #f8fafc; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    #w-0b50w1jp { top: 230px !important; left: 60px !important; }
-
+    /* 3. Section 2 đến 10: Tự động co giãn theo responsive mới */
+    #w-en47tl36 {
+      height: auto !important;
+      width: 100% !important;
+      background: #000000 !important;
+    }
+    #w-e14ltx2i, #w-qbst9hod, #w-mgw7jzvz, 
+    #w-wj7w2u0a, #w-r7pjtd36, #w-4qylyhh5, #w-ulmmysnh, #w-azoxu0fm {
+      height: auto !important;
+      width: 100% !important;
+      background: transparent !important;
+    }
     #w-qohbt17l { height: 900px !important; width: 100% !important; background: #fff !important; }
     #w-qohbt17l .section-container, #w-qohbt17l .section-wrapper { height: 900px !important; }
     #w-6n7u3lco { top: 0px !important; left: 150px !important; width: 900px !important; height: 900px !important; }
@@ -3072,14 +4140,33 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       top: 310px !important;
       left: 570px !important;
       width: 530px !important;
-      height: 56px !important;
+      height: 58px !important;
     }
     #w-jbr44nsy .button-css {
+      background: #d32f2f !important;
       font-size: 22px !important;
       border-radius: 10px !important;
+      animation: dt-order-pulse 1.8s ease-in-out infinite !important;
+      will-change: transform !important;
+    }
+    #w-jbr44nsy .button-css:active {
+      transform: scale(0.97) !important;
+      animation: none !important;
+      background: #b71c1c !important;
+    }
+    #w-jbr44nsy .button-text {
+      font-size: 22px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.8px !important;
+      color: #ffffff !important;
     }
 
     /* Replaced by custom D&T Footer and Sticky CTA */
+  }
+
+  @keyframes dt-order-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(211, 47, 47, 0.35); }
+    50%      { transform: scale(1.035); box-shadow: 0 7px 22px rgba(211, 47, 47, 0.5); }
   }
 
 </style>
@@ -3200,11 +4287,55 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
 
   
   /* DT SCROLL & POLICY MODAL HANDLERS */
+  var _dtScrollTimers = [];
   function dtScrollToOrderForm() {
-    var target = document.getElementById('w-7kxk5apr') || document.getElementById('7kxk5apr') || document.getElementById('o5h82ysn');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var target = document.getElementById('w-7kxk5apr') || document.getElementById('o5h82ysn');
+    if (!target) return;
+
+    // Hủy các timer căn chỉnh cũ nếu người dùng bấm lại
+    while (_dtScrollTimers.length) {
+      clearTimeout(_dtScrollTimers.pop());
     }
+
+    // Kích hoạt tải sớm ảnh lazy phía trên form để tránh đẩy trang giữa chừng
+    try {
+      var lazyImgs = document.querySelectorAll('img[loading="lazy"]');
+      for (var i = 0; i < lazyImgs.length; i++) {
+        lazyImgs[i].setAttribute('loading', 'eager');
+      }
+      if (typeof handleLazyLoad === 'function') handleLazyLoad();
+    } catch (e) {}
+
+    var userInteracted = false;
+    function cancelRealign() {
+      userInteracted = true;
+      while (_dtScrollTimers.length) {
+        clearTimeout(_dtScrollTimers.pop());
+      }
+      window.removeEventListener('touchstart', cancelRealign);
+      window.removeEventListener('wheel', cancelRealign);
+    }
+    window.addEventListener('touchstart', cancelRealign, { passive: true, once: true });
+    window.addEventListener('wheel', cancelRealign, { passive: true, once: true });
+
+    function doScroll() {
+      var rect = target.getBoundingClientRect();
+      var y = Math.max(0, Math.round(rect.top + (window.pageYOffset || document.documentElement.scrollTop || 0)));
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    doScroll();
+
+    // Căn chỉnh lại sau khi ảnh lazy kịp giãn chiều cao (nếu khách chưa tự chạm màn hình)
+    [350, 750].forEach(function(delay) {
+      _dtScrollTimers.push(setTimeout(function() {
+        if (userInteracted) return;
+        var rect = target.getBoundingClientRect();
+        if (Math.abs(rect.top) > 24) {
+          doScroll();
+        }
+      }, delay));
+    });
   }
 
   var dtPolicyContents = {
@@ -3277,8 +4408,9 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     if (stickyBuyBtn) {
       stickyBuyBtn.addEventListener('click', function(e) {
         e.preventDefault();
-        scrollToOrderSection();
-      });
+        e.stopImmediatePropagation();
+        dtScrollToOrderForm();
+      }, true);
     }
 
     var stickyGroup = document.getElementById('w-vl51n75w');
@@ -3289,21 +4421,43 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
       });
     }
 
-    // Tự động ẩn thanh Sticky CTA khi khách hàng đang xem hoặc thao tác trên Form đặt hàng
+    // Tự động ẩn thanh Sticky CTA khi khách hàng đang xem form hoặc mở bàn phím trên điện thoại
     var stickyBar = document.getElementById('dt-sticky-cta');
     var orderSec = document.getElementById('w-7kxk5apr') || document.getElementById('o5h82ysn');
+    var isFormInView = false;
+    var isKeyboardOpen = false;
+    function syncStickyBarVisibility() {
+      if (!stickyBar) return;
+      if (isFormInView || isKeyboardOpen) {
+        stickyBar.classList.add('dt-sticky-hidden');
+      } else {
+        stickyBar.classList.remove('dt-sticky-hidden');
+      }
+    }
     if (stickyBar && orderSec && 'IntersectionObserver' in window) {
       var formObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            stickyBar.classList.add('dt-sticky-hidden');
-          } else {
-            stickyBar.classList.remove('dt-sticky-hidden');
-          }
+          isFormInView = entry.isIntersecting;
+          syncStickyBarVisibility();
         });
       }, { threshold: 0.08 });
       formObserver.observe(orderSec);
     }
+    document.addEventListener('focusin', function(e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+        isKeyboardOpen = true;
+        syncStickyBarVisibility();
+      }
+    });
+    document.addEventListener('focusout', function() {
+      setTimeout(function() {
+        var active = document.activeElement;
+        if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
+          isKeyboardOpen = false;
+          syncStickyBarVisibility();
+        }
+      }, 120);
+    });
 
     // 3. Form Submission Handling
     var orderForm = document.getElementById('o5h82ysn');
@@ -3692,8 +4846,13 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     thumbs.forEach(function(t, i) {
       if (i === window.dtCurrentSlideIndex) {
         t.classList.add('active');
+        t.setAttribute('aria-selected', 'true');
+        if (typeof t.scrollIntoView === 'function') {
+          t.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
       } else {
         t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
       }
     });
 
@@ -3706,12 +4865,7 @@ fbq("init", "1005781178126278", {external_id: window.pixel_external_id});fbq("in
     window.dtSelectHeroSlide(window.dtCurrentSlideIndex + delta);
   };
 
-  window.dtScrollToOrderForm = function() {
-    var target = document.getElementById('w-7kxk5apr') || document.getElementById('7kxk5apr') || document.getElementById('o5h82ysn');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  window.dtScrollToOrderForm = dtScrollToOrderForm;
 
   // Touch swipe support for Hero Slider
   document.addEventListener('DOMContentLoaded', function() {

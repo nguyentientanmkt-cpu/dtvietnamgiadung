@@ -1968,6 +1968,7 @@
     #dt-sticky-cta.dt-sticky-cta,
     #w-9cav0v8d.dt-sticky-cta {
       width: 100% !important;
+      max-width: 100vw !important;
       position: fixed !important;
       top: auto !important;
       /* CRITICAL: Never stretch to top */
@@ -1975,32 +1976,38 @@
       left: 0 !important;
       right: 0 !important;
       z-index: 99999 !important;
-      background: #F51C0B !important;
+      background: #b51212 !important;
       background-image: none !important;
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.22) !important;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.28) !important;
       box-sizing: border-box !important;
-      padding: 10px 16px !important;
-      padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+      padding: 8px 10px !important;
+      padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
       height: auto !important;
-      min-height: 68px !important;
-      max-height: 80px !important;
+      min-height: 58px !important;
+      max-height: none !important;
       display: block !important;
+      overflow: hidden !important;
     }
 
     .dt-sticky-inner {
-      max-width: 1140px !important;
+      max-width: 960px !important;
+      width: 100% !important;
       margin: 0 auto !important;
       display: flex !important;
+      flex-wrap: nowrap !important;
       align-items: center !important;
       justify-content: space-between !important;
-      gap: 12px !important;
+      gap: clamp(6px, 2vw, 18px) !important;
       box-sizing: border-box !important;
     }
 
     .dt-sticky-text {
-      flex: 1 !important;
+      flex: 1 1 auto !important;
       min-width: 0 !important;
-      text-align: left !important;
+      text-align: center !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
     }
 
     /* 2. Section 1 (Hero - 2 Cột: Gallery ảnh bên trái, Giá & Mua ngay bên phải) */
@@ -2012,51 +2019,105 @@
       border-bottom: 1px solid #e2e8f0;
       position: relative !important;
     }
+
     #w-72zuflbq .section-wrapper,
     #w-72zuflbq .section-container {
       height: auto !important;
       min-height: auto !important;
     }
 
-    /* Nút MUA NGAY */
-    .dt-sticky-btn {
-      background: #FFD600 !important;
-      color: #b91c1c !important;
+    .dt-sticky-line1 {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-      font-size: 16px !important;
-      font-weight: 800 !important;
+      font-size: clamp(11px, 3.1vw, 18px) !important;
+      font-weight: 900 !important;
+      color: #ffffff !important;
       text-transform: uppercase !important;
-      letter-spacing: 0.5px !important;
+      letter-spacing: 0 !important;
+      line-height: 1.25 !important;
+      margin: 0 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    .dt-sticky-line2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      font-size: clamp(10.5px, 2.9vw, 16.5px) !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      line-height: 1.25 !important;
+      margin: 2px 0 0 0 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    /* Nút ĐẶT HÀNG NGAY - vàng, chữ đen, bo tròn, nhịp nhàng (override legacy #w-hs670ygn 120px width) */
+    @keyframes dt-sticky-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      }
+
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    #dt-sticky-cta #w-hs670ygn.dt-sticky-btn,
+    .dt-sticky-btn {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      background: #FFD426 !important;
+      color: #111111 !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      font-size: clamp(11.5px, 3.1vw, 17px) !important;
+      font-weight: 900 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.2px !important;
       border: none !important;
-      border-radius: 8px !important;
-      padding: 10px 22px !important;
+      border-radius: 999px !important;
+      padding: clamp(9px, 2.4vw, 12px) clamp(11px, 3vw, 24px) !important;
+      line-height: 1.2 !important;
       cursor: pointer !important;
       white-space: nowrap !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-      transition: transform 0.1s ease, box-shadow 0.1s ease !important;
       outline: none !important;
       flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      animation: dt-sticky-pulse 1.8s ease-in-out infinite !important;
+      will-change: transform !important;
+    }
+
+    #dt-sticky-cta #w-hs670ygn.dt-sticky-btn:active,
+    .dt-sticky-btn:active {
+      transform: scale(0.96) !important;
       animation: none !important;
     }
 
-    .dt-sticky-btn:active {
-      transform: scale(0.96) !important;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
-    }
-
     @media screen and (min-width: 600px) {
-      .dt-sticky-line1 {
-        font-size: 16.5px !important;
+
+      #dt-sticky-cta.dt-sticky-cta,
+      #w-9cav0v8d.dt-sticky-cta {
+        padding: 10px 20px !important;
       }
 
-      .dt-sticky-line2 {
-        font-size: 14px !important;
+      .dt-sticky-inner {
+        gap: 20px !important;
       }
 
-      .dt-sticky-btn {
-        font-size: 17px !important;
-        padding: 12px 28px !important;
-      }
     }
 
     /* --- POPUP CHÍNH SÁCH MODAL (MẶC ĐỊNH ẨN TUYỆT ĐỐI) --- */
@@ -10435,12 +10496,12 @@
     <div id="dt-sticky-cta" class="dt-sticky-cta" role="region" aria-label="Thanh mua hàng cố định">
       <div class="dt-sticky-inner">
         <div class="dt-sticky-text">
-          <div class="dt-sticky-line1">FREESHIP TOÀN QUỐC</div>
-          <div class="dt-sticky-line2">Không hiệu quả – Hoàn tiền*</div>
+          <div class="dt-sticky-line1">CAM KẾT 100% NHƯ QUẢNG CÁO</div>
+          <div class="dt-sticky-line2">Đền gấp 10 lần nếu không đúng</div>
         </div>
-        <button type="button" id="w-hs670ygn" class="dt-sticky-btn" onclick="dtScrollToOrderForm()"
-          aria-label="Mua ngay">
-          MUA NGAY
+        <button type="button" id="w-hs670ygn" class="dt-sticky-btn"
+          aria-label="Đặt hàng ngay">
+          ĐẶT HÀNG NGAY
         </button>
       </div>
     </div>
@@ -10636,36 +10697,77 @@
   </script>
   <!-- DT VIET NAM CUSTOM STYLES FOR LANDING PAGE -->
   <style id="dt-custom-enhancements">
-    /* --- GIAO DIỆN FORM ĐẶT HÀNG TRÊN MOBILE (< 768px) --- */
-    @media screen and (max-width: 767px) {
+    /* --- GIAO DIỆN FORM ĐẶT HÀNG GỌN GÀNG TRÊN MOBILE & TABLET (< 1200px) --- */
+    @media screen and (max-width: 1199px) {
       #w-7kxk5apr {
+        width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
-        min-height: 840px !important;
-        padding-bottom: 40px !important;
+        min-height: 0 !important;
+        padding-bottom: 24px !important;
         position: relative !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
       }
 
-      #w-7kxk5apr .section-wrapper,
-      #w-7kxk5apr .section-container {
+      #w-7kxk5apr .section-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
-        min-height: 840px !important;
+        min-height: 0 !important;
         position: relative !important;
+        overflow: visible !important;
+      }
+
+      #w-7kxk5apr .section-container {
+        width: 100% !important;
+        max-width: 540px !important;
+        margin: 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding-top: 164px !important;
+        box-sizing: border-box !important;
+        position: relative !important;
+        overflow: visible !important;
+      }
+
+      #w-k9586z8h,
+      #w-ysm8c6pd,
+      #w-5bei6ijz,
+      #w-2gfm7p5h {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100% - 16px) !important;
+      }
+
+      #w-ysm8c6pd {
+        top: 34px !important;
+        height: 68px !important;
+      }
+
+      #w-5bei6ijz {
+        top: 106px !important;
+      }
+
+      #w-2gfm7p5h {
+        top: 136px !important;
       }
 
       #w-o5h82ysn {
         position: relative !important;
-        top: 185px !important;
+        top: 0 !important;
+        margin-top: 0 !important;
         left: 0 !important;
         width: 100% !important;
         height: auto !important;
-        padding: 0 14px 24px 14px !important;
+        padding: 0 12px 10px 12px !important;
         box-sizing: border-box !important;
       }
 
       #o5h82ysn {
         display: flex !important;
         flex-direction: column !important;
-        gap: 12px !important;
+        gap: 8px !important;
         width: 100% !important;
         height: auto !important;
         box-sizing: border-box !important;
@@ -10692,7 +10794,7 @@
         border: 1.5px solid #d1d5db !important;
         border-radius: 8px !important;
         background: #ffffff !important;
-        height: 48px !important;
+        height: 43px !important;
         box-sizing: border-box !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
       }
@@ -10703,7 +10805,7 @@
         font-size: 16px !important;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
         color: #1f2937 !important;
-        padding: 0 14px !important;
+        padding: 0 12px !important;
         height: 100% !important;
         background: transparent !important;
       }
@@ -10727,7 +10829,7 @@
         border: 1.5px solid #d1d5db !important;
         border-radius: 8px !important;
         background: #ffffff !important;
-        height: 60px !important;
+        height: 54px !important;
         box-sizing: border-box !important;
       }
 
@@ -10737,56 +10839,66 @@
       }
 
       #w-rk9usk9w textarea {
-        font-size: 15px !important;
+        font-size: 14.5px !important;
+        line-height: 1.35 !important;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
         color: #1f2937 !important;
-        padding: 10px 14px !important;
+        padding: 7px 12px !important;
         height: 100% !important;
         background: transparent !important;
         box-sizing: border-box !important;
       }
 
-      /* Nút Đặt Hàng to, rõ ràng, dễ bấm */
+      /* Nút Đặt Hàng hiển thị trọn vẹn, không bị che khuất, có hiệu ứng nhịp nhẹ */
       #w-jbr44nsy {
         width: 100% !important;
-        height: 54px !important;
+        height: 52px !important;
         margin-top: 4px !important;
+        margin-bottom: 6px !important;
+        z-index: 10 !important;
       }
 
       #w-jbr44nsy .button-css {
         background: #d32f2f !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
         border: none !important;
-        box-shadow: 0 4px 14px rgba(211, 47, 47, 0.35) !important;
-        height: 54px !important;
+        height: 52px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         cursor: pointer !important;
-        transition: transform 0.15s ease, background 0.15s ease !important;
+        animation: dt-order-pulse 1.8s ease-in-out infinite !important;
+        will-change: transform !important;
       }
 
       #w-jbr44nsy .button-css:active {
-        transform: scale(0.98) !important;
+        transform: scale(0.97) !important;
+        animation: none !important;
         background: #b71c1c !important;
       }
 
       #w-jbr44nsy .button-text {
         font-size: 21px !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.5px !important;
+        font-weight: 900 !important;
+        letter-spacing: 0.8px !important;
         color: #ffffff !important;
-        line-height: 54px !important;
+        line-height: 52px !important;
       }
     }
 
-    /* --- CHỌN GÓI SẢN PHẨM & BẢNG TỔNG TIỀN (CHUNG) --- */
+    /* Hiệu ứng nhịp nhẹ cho nút MUA NGAY ở phần đầu trang */
+    #w-50ohbra4 .button-css {
+      animation: dt-order-pulse 1.8s ease-in-out infinite !important;
+      will-change: transform !important;
+    }
+
+    /* --- CHỌN GÓI SẢN PHẨM & BẢNG TỔNG TIỀN (CHUNG - GỌN GÀNG) --- */
     .dt-packages-group {
       display: flex !important;
       flex-direction: column !important;
-      gap: 10px !important;
+      gap: 7px !important;
       width: 100% !important;
-      margin: 2px 0 !important;
+      margin: 1px 0 !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
     }
 
@@ -10794,13 +10906,13 @@
       position: relative !important;
       border: 1.5px solid #e2e8f0 !important;
       border-radius: 8px !important;
-      padding: 12px 14px !important;
+      padding: 9px 11px !important;
       background: #ffffff !important;
       cursor: pointer !important;
       transition: all 0.2s ease !important;
       display: flex !important;
       align-items: center !important;
-      gap: 12px !important;
+      gap: 10px !important;
       text-align: left !important;
       box-sizing: border-box !important;
     }
@@ -10816,8 +10928,8 @@
     }
 
     .dt-radio-input {
-      width: 22px !important;
-      height: 22px !important;
+      width: 20px !important;
+      height: 20px !important;
       accent-color: #d32f2f !important;
       cursor: pointer !important;
       flex-shrink: 0 !important;
@@ -10830,23 +10942,23 @@
     }
 
     .dt-pkg-title {
-      font-size: 15.5px !important;
+      font-size: 14.5px !important;
       font-weight: 700 !important;
       color: #1f2937 !important;
-      margin-bottom: 3px !important;
+      margin-bottom: 2px !important;
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
       flex-wrap: wrap !important;
-      gap: 6px !important;
+      gap: 5px !important;
     }
 
     .dt-pkg-badge-hot {
-      font-size: 11px !important;
+      font-size: 10.5px !important;
       font-weight: 750 !important;
       background: #d32f2f !important;
       color: #ffffff !important;
-      padding: 2px 7px !important;
+      padding: 2px 6px !important;
       border-radius: 4px !important;
       letter-spacing: 0.2px !important;
       display: inline-block !important;
@@ -10855,25 +10967,25 @@
     .dt-pkg-price-row {
       display: flex !important;
       align-items: baseline !important;
-      gap: 8px !important;
+      gap: 7px !important;
       flex-wrap: wrap !important;
-      margin-top: 2px !important;
+      margin-top: 1px !important;
     }
 
     .dt-pkg-price {
-      font-size: 23px !important;
+      font-size: 20px !important;
       font-weight: 800 !important;
       color: #d32f2f !important;
     }
 
     .dt-pkg-subprice {
-      font-size: 13.5px !important;
+      font-size: 13px !important;
       color: #d97706 !important;
       font-weight: 700 !important;
     }
 
     .dt-pkg-free-tag {
-      font-size: 13px !important;
+      font-size: 12.5px !important;
       color: #16a34a !important;
       font-weight: 600 !important;
     }
@@ -10883,7 +10995,7 @@
       background: #f8fafc !important;
       border: 1px solid #e2e8f0 !important;
       border-radius: 8px !important;
-      padding: 10px 14px !important;
+      padding: 8px 12px !important;
       box-sizing: border-box !important;
     }
 
@@ -10891,22 +11003,22 @@
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
-      font-size: 13.5px !important;
+      font-size: 13px !important;
       color: #475569 !important;
-      margin-bottom: 4px !important;
+      margin-bottom: 3px !important;
     }
 
     .dt-summary-total {
       border-top: 1px solid #e2e8f0 !important;
-      padding-top: 8px !important;
-      margin-top: 6px !important;
+      padding-top: 6px !important;
+      margin-top: 4px !important;
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
     }
 
     .dt-summary-total span:first-child {
-      font-size: 14.5px !important;
+      font-size: 14px !important;
       font-weight: 750 !important;
       color: #1f2937 !important;
     }
@@ -11905,15 +12017,45 @@
         top: 310px !important;
         left: 570px !important;
         width: 530px !important;
-        height: 56px !important;
+        height: 58px !important;
       }
 
       #w-jbr44nsy .button-css {
+        background: #d32f2f !important;
         font-size: 22px !important;
         border-radius: 10px !important;
+        animation: dt-order-pulse 1.8s ease-in-out infinite !important;
+        will-change: transform !important;
+      }
+
+      #w-jbr44nsy .button-css:active {
+        transform: scale(0.97) !important;
+        animation: none !important;
+        background: #b71c1c !important;
+      }
+
+      #w-jbr44nsy .button-text {
+        font-size: 22px !important;
+        font-weight: 900 !important;
+        letter-spacing: 0.8px !important;
+        color: #ffffff !important;
       }
 
       /* Replaced by custom D&T Footer and Sticky CTA */
+    }
+
+    @keyframes dt-order-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 4px 14px rgba(211, 47, 47, 0.35);
+      }
+
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 7px 22px rgba(211, 47, 47, 0.5);
+      }
     }
   </style>
 
@@ -12036,11 +12178,52 @@
 
 
     /* DT SCROLL & POLICY MODAL HANDLERS */
+    var _dtScrollTimers = [];
     function dtScrollToOrderForm() {
-      var target = document.getElementById('w-7kxk5apr') || document.getElementById('7kxk5apr') || document.getElementById('o5h82ysn');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var target = document.getElementById('w-7kxk5apr') || document.getElementById('o5h82ysn');
+      if (!target) return;
+
+      while (_dtScrollTimers.length) {
+        clearTimeout(_dtScrollTimers.pop());
       }
+
+      try {
+        var lazyImgs = document.querySelectorAll('img[loading="lazy"]');
+        for (var i = 0; i < lazyImgs.length; i++) {
+          lazyImgs[i].setAttribute('loading', 'eager');
+        }
+        if (typeof handleLazyLoad === 'function') handleLazyLoad();
+      } catch (e) {}
+
+      var userInteracted = false;
+      function cancelRealign() {
+        userInteracted = true;
+        while (_dtScrollTimers.length) {
+          clearTimeout(_dtScrollTimers.pop());
+        }
+        window.removeEventListener('touchstart', cancelRealign);
+        window.removeEventListener('wheel', cancelRealign);
+      }
+      window.addEventListener('touchstart', cancelRealign, { passive: true, once: true });
+      window.addEventListener('wheel', cancelRealign, { passive: true, once: true });
+
+      function doScroll() {
+        var rect = target.getBoundingClientRect();
+        var y = Math.max(0, Math.round(rect.top + (window.pageYOffset || document.documentElement.scrollTop || 0)));
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+
+      doScroll();
+
+      [350, 750].forEach(function (delay) {
+        _dtScrollTimers.push(setTimeout(function () {
+          if (userInteracted) return;
+          var rect = target.getBoundingClientRect();
+          if (Math.abs(rect.top) > 24) {
+            doScroll();
+          }
+        }, delay));
+      });
     }
 
     var dtPolicyContents = {
@@ -12113,8 +12296,9 @@
       if (stickyBuyBtn) {
         stickyBuyBtn.addEventListener('click', function (e) {
           e.preventDefault();
-          scrollToOrderSection();
-        });
+          e.stopImmediatePropagation();
+          dtScrollToOrderForm();
+        }, true);
       }
 
       var stickyGroup = document.getElementById('w-vl51n75w');
@@ -12125,21 +12309,43 @@
         });
       }
 
-      // Tự động ẩn thanh Sticky CTA khi khách hàng đang xem hoặc thao tác trên Form đặt hàng
+      // Tự động ẩn thanh Sticky CTA khi khách hàng đang xem form hoặc mở bàn phím trên điện thoại
       var stickyBar = document.getElementById('dt-sticky-cta');
       var orderSec = document.getElementById('w-7kxk5apr') || document.getElementById('o5h82ysn');
+      var isFormInView = false;
+      var isKeyboardOpen = false;
+      function syncStickyBarVisibility() {
+        if (!stickyBar) return;
+        if (isFormInView || isKeyboardOpen) {
+          stickyBar.classList.add('dt-sticky-hidden');
+        } else {
+          stickyBar.classList.remove('dt-sticky-hidden');
+        }
+      }
       if (stickyBar && orderSec && 'IntersectionObserver' in window) {
         var formObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              stickyBar.classList.add('dt-sticky-hidden');
-            } else {
-              stickyBar.classList.remove('dt-sticky-hidden');
-            }
+            isFormInView = entry.isIntersecting;
+            syncStickyBarVisibility();
           });
         }, { threshold: 0.08 });
         formObserver.observe(orderSec);
       }
+      document.addEventListener('focusin', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+          isKeyboardOpen = true;
+          syncStickyBarVisibility();
+        }
+      });
+      document.addEventListener('focusout', function () {
+        setTimeout(function () {
+          var active = document.activeElement;
+          if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
+            isKeyboardOpen = false;
+            syncStickyBarVisibility();
+          }
+        }, 120);
+      });
 
       // 3. Form Submission Handling
       var orderForm = document.getElementById('o5h82ysn');
